@@ -1,0 +1,1575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Our 2027 Time Capsule ✨</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Cormorant Garamond, Playfair Display, Plus Jakarta Sans, Dancing Script -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', '"Playfair Display"', 'serif'],
+                        display: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        script: ['"Dancing Script"', 'cursive'],
+                    },
+                    colors: {
+                        void: '#04060f',
+                        galaxy: '#0a0f24',
+                        gold: '#f4c977',
+                        champagne: '#fbe6b5',
+                        rose: '#f497b6',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base Theme */
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        body {
+            background: radial-gradient(ellipse at top center, #141a38 0%, #070b1a 55%, #020308 100%);
+            color: #fdf9f2;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            min-height: 100dvh;
+            overflow-x: hidden;
+            margin: 0;
+        }
+
+        /* Background & Effects Canvases */
+        #bg-galaxy-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+        #fx-canvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 60;
+            pointer-events: none;
+        }
+
+        /* Glassmorphism Utilities */
+        .glass {
+            background: rgba(16, 22, 48, 0.52);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(244, 201, 119, 0.18);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+        }
+        .glass-strong {
+            background: rgba(12, 17, 38, 0.78);
+            backdrop-filter: blur(22px);
+            -webkit-backdrop-filter: blur(22px);
+            border: 1px solid rgba(244, 201, 119, 0.28);
+            box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        /* Text Glow */
+        .glow-gold {
+            text-shadow: 0 0 24px rgba(244, 201, 119, 0.5), 0 0 50px rgba(244, 201, 119, 0.2);
+        }
+        .glow-rose {
+            text-shadow: 0 0 20px rgba(244, 151, 182, 0.55);
+        }
+
+        /* Lock Screen Shake Animation */
+        @keyframes shakeError {
+            0%, 100% { transform: translateX(0); }
+            20% { transform: translateX(-12px); }
+            40% { transform: translateX(12px); }
+            60% { transform: translateX(-8px); }
+            80% { transform: translateX(8px); }
+        }
+        .animate-shake {
+            animation: shakeError 0.42s ease-in-out;
+        }
+
+        /* Smooth View Switching */
+        @keyframes viewFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(18px) scale(0.985);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        .app-view {
+            display: none;
+        }
+        .app-view.active {
+            display: flex;
+            animation: viewFadeIn 0.48s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Scroll Reveal for Moments Photo Wall */
+        .moment-reveal {
+            opacity: 0;
+            transform: translateY(28px) scale(0.95);
+            transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+        .moment-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        .moment-reveal.is-visible:active {
+            transform: scale(0.98);
+            transition-duration: 0.15s;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .moment-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+
+        /* Vinyl Record Spinning Animation */
+        @keyframes spinVinyl {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        .vinyl-disc {
+            background: repeating-radial-gradient(
+                circle at center,
+                #11131d 0px,
+                #11131d 3px,
+                #1b1e2e 4px,
+                #0d0f18 5px
+            );
+            box-shadow: 0 12px 35px rgba(0, 0, 0, 0.75), inset 0 0 0 2px rgba(244, 201, 119, 0.15);
+            animation: spinVinyl 6s linear infinite;
+            animation-play-state: paused;
+        }
+        .vinyl-disc.playing {
+            animation-play-state: running;
+        }
+
+        /* Visualizer Equalizer Bars */
+        @keyframes eqBounce {
+            0%, 100% { height: 22%; }
+            50% { height: 95%; }
+        }
+        .eq-bar {
+            width: 4px;
+            border-radius: 99px;
+            background: linear-gradient(to top, #f497b6, #f4c977);
+            height: 22%;
+            transition: height 0.25s ease;
+        }
+        .playing .eq-bar:nth-child(1) { animation: eqBounce 0.7s ease-in-out infinite; }
+        .playing .eq-bar:nth-child(2) { animation: eqBounce 0.55s ease-in-out 0.15s infinite; }
+        .playing .eq-bar:nth-child(3) { animation: eqBounce 0.8s ease-in-out 0.05s infinite; }
+        .playing .eq-bar:nth-child(4) { animation: eqBounce 0.6s ease-in-out 0.25s infinite; }
+        .playing .eq-bar:nth-child(5) { animation: eqBounce 0.75s ease-in-out 0.1s infinite; }
+
+        /* Star Map Pulse */
+        @keyframes starPulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(1.25); opacity: 1; }
+        }
+        .star-node {
+            cursor: pointer;
+            transform-origin: center;
+            transition: all 0.3s ease;
+        }
+        .star-node.next-hint circle.halo {
+            animation: starPulse 1.8s ease-in-out infinite;
+        }
+
+        /* Wrapped Story Slide Progress Bar */
+        .progress-segment-fill {
+            width: 0%;
+            height: 100%;
+            background: linear-gradient(90deg, #f4c977, #f497b6);
+            border-radius: 999px;
+            transition: width 0.25s linear;
+        }
+
+        /* Typewriter Cursor */
+        @keyframes blinkCursor {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        .type-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.1em;
+            background-color: #f4c977;
+            vertical-align: text-bottom;
+            margin-left: 2px;
+            animation: blinkCursor 0.8s infinite;
+        }
+
+        /* Scratch Card */
+        #scratch-canvas {
+            touch-action: none;
+            cursor: crosshair;
+        }
+
+        /* Subtle Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: rgba(244, 201, 119, 0.3); border-radius: 99px; }
+    </style>
+</head>
+<body class="relative selection:bg-rose/30 selection:text-white">
+
+    <!-- Animated Starry Galaxy & Fireflies Canvas -->
+    <canvas id="bg-galaxy-canvas"></canvas>
+
+    <!-- Fireworks & Confetti Celebration Canvas -->
+    <canvas id="fx-canvas"></canvas>
+
+    <!-- Keep "Tujhe Kitna Chahne Lage_320(KoshalWorld.Com).mp3" in the same folder as index.html -->
+    <audio id="bg-audio" src="Tujhe Kitna Chahne Lage_320(KoshalWorld.Com).mp3" loop preload="auto"></audio>
+
+    <!-- =========================================================================
+         EXPERIENCE 0: PASSCODE LOCK SCREEN (TIME CAPSULE ENTRY)
+         ========================================================================= -->
+    <section id="lock-screen" class="fixed inset-0 z-50 flex flex-col items-center justify-center p-5 transition-all duration-700 bg-void/70 backdrop-blur-xl">
+        <div id="lock-card" class="glass-strong rounded-[2rem] w-full max-w-[360px] p-7 sm:p-8 text-center relative overflow-hidden">
+            <!-- Top soft glow -->
+            <div class="absolute -top-16 left-1/2 -translate-x-1/2 w-48 h-32 bg-gold/20 blur-3xl pointer-events-none"></div>
+
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-gold/20 to-rose/20 border border-gold/40 mb-4 shadow-lg">
+                <svg class="w-7 h-7 text-gold" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/>
+                </svg>
+            </div>
+
+            <h1 class="font-display text-2xl sm:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-champagne via-gold to-rose glow-gold">
+                Our Time Capsule
+            </h1>
+            <p class="text-xs text-slate-300/90 mt-1.5 mb-5">
+                Enter the 4-digit passcode to unlock your New Year gift
+            </p>
+
+            <!-- 4 Passcode Dots -->
+            <div id="pin-dots" class="flex items-center justify-center gap-4 mb-3">
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/60 bg-transparent transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/60 bg-transparent transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/60 bg-transparent transition-all duration-200"></span>
+                <span class="pin-dot w-3.5 h-3.5 rounded-full border border-gold/60 bg-transparent transition-all duration-200"></span>
+            </div>
+
+            <p id="pin-feedback" class="text-[11px] text-rose/95 min-h-[18px] mb-4 font-medium tracking-wide">
+                Hint: Our special date ✨
+            </p>
+
+            <!-- Tactile Keypad -->
+            <div class="grid grid-cols-3 gap-3 max-w-[260px] mx-auto">
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="1">1</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="2">2</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="3">3</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="4">4</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="5">5</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="6">6</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="7">7</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="8">8</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="9">9</button>
+                <button class="pin-key h-14 rounded-2xl bg-transparent hover:bg-white/5 active:scale-95 text-xs uppercase tracking-wider text-slate-400 cursor-pointer" data-action="clear">Clear</button>
+                <button class="pin-key h-14 rounded-2xl bg-white/5 hover:bg-gold/15 active:scale-95 border border-white/10 hover:border-gold/40 text-lg font-medium text-champagne transition-all cursor-pointer" data-key="0">0</button>
+                <button class="pin-key h-14 rounded-2xl bg-transparent hover:bg-white/5 active:scale-95 text-gold flex items-center justify-center cursor-pointer" data-action="back" aria-label="Backspace">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2M3 12l6.414-6.414a2 2 0 011.414-.586H19a2 2 0 012 2v10a2 2 0 01-2 2h-8.172a2 2 0 01-1.414-.586L3 12z"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================================
+         MAIN APP CONTAINER (4 SEAMLESS EXPERIENCES)
+         ========================================================================= -->
+    <main id="main-app" class="relative z-10 min-h-[100dvh] w-full flex flex-col items-center justify-center px-3 sm:px-4 pt-4 sm:pt-6 pb-24 sm:pb-28 opacity-0 pointer-events-none transition-opacity duration-700">
+
+        <!-- EXPERIENCE 1: "OUR 2026 WRAPPED" (INTERACTIVE STORY SLIDES) -->
+        <section id="view-wrapped" class="app-view active w-full max-w-[440px] flex-col items-center justify-center">
+            <div class="w-full h-[76dvh] min-h-[480px] max-h-[680px] rounded-[2rem] glass-strong relative overflow-hidden flex flex-col justify-between p-5 sm:p-6 select-none shadow-2xl border border-gold/25">
+                <!-- Dynamic gradient background layer inside story card -->
+                <div id="story-bg" class="absolute inset-0 transition-all duration-700 bg-gradient-to-br from-[#1d1742] via-[#0d122c] to-[#2e1227]"></div>
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(244,201,119,0.18),transparent_55%)] pointer-events-none"></div>
+
+                <!-- Top Progress Bars -->
+                <div class="relative z-20 w-full flex flex-col gap-3">
+                    <div id="story-progress-bars" class="grid grid-cols-4 gap-1.5 w-full">
+                        <!-- Rendered via JS -->
+                    </div>
+                    <div class="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-champagne/80">
+                        <span class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-rose animate-pulse"></span>
+                            Our 2026 Wrapped
+                        </span>
+                        <span id="story-counter">1 / 4</span>
+                    </div>
+                </div>
+
+                <!-- Story Slide Content Container -->
+                <div id="story-content" class="relative z-20 my-auto py-4 transition-all duration-500">
+                    <!-- Rendered dynamically by JS -->
+                </div>
+
+                <!-- Invisible Left/Right Tap Zones for Story Navigation -->
+                <div class="absolute inset-y-16 left-0 w-1/3 z-10 cursor-pointer" onclick="prevStory()" title="Previous Slide"></div>
+                <div class="absolute inset-y-16 right-0 w-1/3 z-10 cursor-pointer" onclick="nextStory()" title="Next Slide"></div>
+
+                <!-- Bottom Slide Controls -->
+                <div class="relative z-20 flex items-center justify-between gap-3 pt-2">
+                    <button onclick="prevStory()" class="px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-xs font-medium text-champagne backdrop-blur-md transition cursor-pointer">
+                        ← Prev
+                    </button>
+                    <button onclick="nextStory()" id="story-next-btn" class="px-5 py-2.5 rounded-full bg-gradient-to-r from-gold to-rose text-void text-xs font-bold shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
+                        Next Story →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE 2: INTERACTIVE HEART STAR CONSTELLATION MAP -->
+        <section id="view-starmap" class="app-view w-full max-w-4xl flex-col items-center">
+            <div class="text-center mb-4 sm:mb-5 max-w-xl px-2">
+                <span class="text-[11px] uppercase tracking-[0.28em] text-rose font-semibold">Constellation of 2026</span>
+                <h2 class="font-display text-2xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-champagne via-gold to-rose glow-gold mt-1">
+                    Connect Our Heart
+                </h2>
+                <p id="star-instruction" class="text-xs sm:text-sm text-slate-300 mt-1.5">
+                    Tap the glowing stars (<span id="stars-count" class="text-gold font-semibold">0</span>/8) to draw our constellation and unlock each memory.
+                </p>
+            </div>
+
+            <!-- Interactive SVG Heart Constellation Stage -->
+            <div class="glass-strong rounded-[1.75rem] sm:rounded-[2rem] w-full max-w-[680px] aspect-[5/4] sm:aspect-[16/10] relative overflow-hidden border border-gold/25">
+                <svg id="constellation-svg" viewBox="0 0 600 420" class="w-full h-full">
+                    <defs>
+                        <filter id="goldGlow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="4.5" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                        <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
+                            <feGaussianBlur stdDeviation="8" result="blur"/>
+                            <feMerge>
+                                <feMergeNode in="blur"/>
+                                <feMergeNode in="SourceGraphic"/>
+                            </feMerge>
+                        </filter>
+                    </defs>
+
+                    <!-- Faint guide outline -->
+                    <path id="heart-guide" fill="none" stroke="rgba(244,201,119,0.09)" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+                    <!-- Glowing golden lines connecting unlocked stars -->
+                    <g id="constellation-lines" filter="url(#goldGlow)"></g>
+
+                    <!-- 8 Interactive Star Nodes -->
+                    <g id="constellation-stars"></g>
+                </svg>
+
+                <!-- Completed Banner Overlay inside Map -->
+                <button type="button" id="heart-complete-badge" onclick="goToView('view-scratch')" class="hidden absolute bottom-4 left-1/2 -translate-x-1/2 px-5 py-2 rounded-full bg-gradient-to-r from-gold to-rose text-void text-xs font-bold shadow-xl whitespace-nowrap cursor-pointer hover:scale-105 active:scale-95 transition">
+                    ✨ Heart Completed — Open Scratch Card →
+                </button>
+            </div>
+
+            <!-- Quick Action to Reset / Replay Map -->
+            <button onclick="resetConstellation()" class="mt-4 text-xs text-slate-400 hover:text-gold transition underline underline-offset-4 cursor-pointer">
+                Replay constellation animation
+            </button>
+
+            <!-- Our 2026 Photo Wall (all remaining photos, tap to view full) -->
+            <div class="w-full max-w-[680px] mt-8 glass-strong rounded-[1.75rem] p-4 sm:p-5 border border-gold/25">
+                <div class="text-center mb-3.5">
+                    <span class="text-[10px] uppercase tracking-[0.26em] text-rose font-semibold">Memory Gallery</span>
+                    <h3 class="font-display text-xl sm:text-2xl font-bold text-champagne mt-0.5">More 2026 Moments</h3>
+                    <p class="text-[11px] text-slate-400 mt-0.5">Tap any photo to open it full screen</p>
+                </div>
+                <div id="photo-wall-grid" class="columns-2 sm:columns-3 gap-2.5 sm:gap-3"></div>
+            </div>
+
+            <!-- Next Step CTA: Star Map -> Scratch Card -->
+            <div class="w-full max-w-[680px] mt-6 glass-strong rounded-[1.75rem] p-5 text-center border border-gold/25">
+                <span class="text-[10px] uppercase tracking-[0.26em] text-gold font-semibold">Next Surprise</span>
+                <h3 class="font-display text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-champagne via-gold to-rose glow-gold mt-1">
+                    Ready for Your Secret Gift?
+                </h3>
+                <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-4 max-w-sm mx-auto">
+                    Scratch the golden card waiting for you next to reveal your 2027 coupon.
+                </p>
+                <button type="button" onclick="goToView('view-scratch')" class="px-6 py-3 rounded-full bg-gradient-to-r from-gold to-rose text-void text-xs font-bold shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer">
+                    Open Scratch Card →
+                </button>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE 3: INTERACTIVE SCRATCH CARD (CANVAS SCRATCH-OFF) -->
+        <section id="view-scratch" class="app-view w-full max-w-lg flex-col items-center text-center">
+            <span class="text-[11px] uppercase tracking-[0.28em] text-gold font-semibold">Secret Surprise</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-champagne via-gold to-rose glow-gold mt-1 mb-2">
+                Scratch for 2027
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-300 mb-6 max-w-sm">
+                Drag your finger or mouse across the golden foil card below to reveal your secret New Year date coupon!
+            </p>
+
+            <!-- Scratch Card Container -->
+            <div class="relative w-full max-w-[400px] aspect-[16/10] rounded-3xl overflow-hidden shadow-[0_25px_60px_rgba(0,0,0,0.65)] border border-gold/40 select-none">
+                <!-- Secret Underlying Coupon Layer -->
+                <div class="absolute inset-0 bg-gradient-to-br from-[#231942] via-[#151835] to-[#3b152a] p-6 flex flex-col items-center justify-center text-center">
+                    <div class="absolute inset-2 border border-dashed border-gold/40 rounded-2xl pointer-events-none"></div>
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-rose font-semibold mb-1">Official 2027 Love Coupon</span>
+                    <h3 class="font-display text-2xl sm:text-3xl font-bold text-gold glow-gold leading-tight">
+                        Unlimited Hugs &<br>A Dream Dinner Date
+                    </h3>
+                    <p class="text-xs text-champagne/85 mt-2.5 max-w-[260px]">
+                        Redeemable anytime in 2027 — your choice of place, outfit, and dessert. I love you endlessly! ❤️
+                    </p>
+                    <span class="mt-3 text-[10px] uppercase tracking-widest text-gold/70">Valid: Forever & Always</span>
+                </div>
+
+                <!-- Scratchable Silver/Gold Foil Canvas -->
+                <canvas id="scratch-canvas" class="absolute inset-0 w-full h-full z-10"></canvas>
+            </div>
+
+            <!-- Progress & Buttons -->
+            <div class="mt-5 flex items-center justify-center gap-3 flex-wrap">
+                <span id="scratch-percent" class="px-4 py-2 rounded-full glass text-xs text-champagne/90">
+                    0% scratched
+                </span>
+                <button onclick="revealAllScratch()" class="px-5 py-2 rounded-full bg-gradient-to-r from-gold to-rose text-void text-xs font-bold shadow-lg hover:scale-105 active:scale-95 transition cursor-pointer">
+                    Reveal All ✨
+                </button>
+                <button onclick="initScratchCard()" class="px-4 py-2 rounded-full glass hover:border-gold/50 text-xs text-slate-200 transition cursor-pointer">
+                    Reset Card
+                </button>
+            </div>
+
+            <!-- Next Step CTA: Scratch Card -> Love Letter -->
+            <div class="w-full max-w-[400px] mt-7 glass-strong rounded-[1.75rem] p-5 text-center border border-rose/25">
+                <span class="text-[10px] uppercase tracking-[0.26em] text-rose font-semibold">Final Chapter</span>
+                <h3 class="font-display text-xl sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-champagne via-gold to-rose glow-gold mt-1">
+                    One Last Thing For You
+                </h3>
+                <p class="text-xs text-slate-300 mt-1.5 mb-4">
+                    Turn up the song and read my midnight letter for 2027.
+                </p>
+                <button type="button" onclick="goToView('view-letter')" class="px-6 py-3 rounded-full bg-gradient-to-r from-gold to-rose text-void text-xs font-bold shadow-xl hover:scale-105 active:scale-95 transition cursor-pointer">
+                    Read My Love Letter →
+                </button>
+            </div>
+        </section>
+
+        <!-- EXPERIENCE 4: FLOATING VINYL PLAYER & TYPEWRITER LOVE LETTER -->
+        <section id="view-letter" class="app-view w-full max-w-4xl flex-col items-center">
+            <!-- Live IST Countdown Header Strip -->
+            <div class="w-full glass rounded-3xl p-4 sm:p-5 mb-5 sm:mb-6 flex flex-col sm:flex-row items-center justify-between gap-3.5 sm:gap-4 border border-gold/25">
+                <div class="text-center sm:text-left">
+                    <p id="cd-label" class="text-[10px] uppercase tracking-[0.25em] text-rose font-semibold">Live Countdown • IST</p>
+                    <h3 class="font-display text-lg sm:text-xl text-gold">Welcoming 2027 Together</h3>
+                </div>
+                <div class="flex items-center gap-1.5 sm:gap-3">
+                    <div class="text-center min-w-[44px] sm:min-w-[48px] bg-white/5 rounded-xl py-1.5 px-1.5 sm:px-2 border border-white/10">
+                        <div id="cd-days" class="font-display text-base sm:text-2xl font-bold text-champagne">00</div>
+                        <div class="text-[9px] uppercase text-slate-400">Days</div>
+                    </div>
+                    <div class="text-center min-w-[44px] sm:min-w-[48px] bg-white/5 rounded-xl py-1.5 px-1.5 sm:px-2 border border-white/10">
+                        <div id="cd-hours" class="font-display text-base sm:text-2xl font-bold text-champagne">00</div>
+                        <div class="text-[9px] uppercase text-slate-400">Hrs</div>
+                    </div>
+                    <div class="text-center min-w-[44px] sm:min-w-[48px] bg-white/5 rounded-xl py-1.5 px-1.5 sm:px-2 border border-white/10">
+                        <div id="cd-mins" class="font-display text-base sm:text-2xl font-bold text-champagne">00</div>
+                        <div class="text-[9px] uppercase text-slate-400">Min</div>
+                    </div>
+                    <div class="text-center min-w-[44px] sm:min-w-[48px] bg-white/5 rounded-xl py-1.5 px-1.5 sm:px-2 border border-white/10">
+                        <div id="cd-secs" class="font-display text-base sm:text-2xl font-bold text-rose">00</div>
+                        <div class="text-[9px] uppercase text-slate-400">Sec</div>
+                    </div>
+                </div>
+                <button onclick="launchFireworks(6)" class="w-full sm:w-auto px-4 py-2.5 rounded-full bg-gradient-to-r from-gold to-rose text-void text-xs font-bold shadow-lg hover:scale-105 active:scale-95 transition whitespace-nowrap cursor-pointer">
+                    Celebrate Now ✨
+                </button>
+            </div>
+
+            <!-- Two-Column Grid: Spinning Vinyl Player + Typewriter Love Letter -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 w-full items-start">
+                <!-- Aesthetic Vinyl Music Player Card -->
+                <div class="lg:col-span-5 glass-strong rounded-[2rem] p-6 flex flex-col items-center text-center border border-gold/25">
+                    <span class="text-[10px] uppercase tracking-[0.25em] text-gold/80 mb-4">Midnight Ambience</span>
+
+                    <!-- Spinning Vinyl Disc -->
+                    <div id="vinyl-disc" class="vinyl-disc relative w-36 h-36 sm:w-48 sm:h-48 rounded-full flex items-center justify-center mb-4 sm:mb-5 cursor-pointer" onclick="toggleAudio()">
+                        <!-- Center Album Label -->
+                        <div class="w-16 h-16 rounded-full bg-gradient-to-br from-rose via-purple-700 to-gold flex flex-col items-center justify-center border-2 border-champagne/60 shadow-inner">
+                            <span class="text-[8px] font-bold uppercase tracking-widest text-void">2027</span>
+                            <div class="w-2.5 h-2.5 rounded-full bg-void mt-0.5"></div>
+                        </div>
+                    </div>
+
+                    <h3 class="font-display text-xl text-champagne font-semibold">Tujhe Kitna Chahne Lage Hum</h3>
+                    <p class="text-xs text-slate-400 mt-0.5 mb-4">Arijit Singh &bull; Playing for You</p>
+
+                    <!-- Equalizer Bars -->
+                    <div id="eq-container" class="flex items-end justify-center gap-1.5 h-7 mb-5">
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                        <span class="eq-bar"></span>
+                    </div>
+
+                    <button id="play-toggle-btn" onclick="toggleAudio()" class="w-full py-3 rounded-full bg-white/10 hover:bg-gold/20 border border-gold/40 text-gold text-xs font-semibold tracking-wider uppercase transition flex items-center justify-center gap-2 cursor-pointer">
+                        <span id="play-icon">▶</span>
+                        <span id="play-text">Play Romantic Melody</span>
+                    </button>
+                </div>
+
+                <!-- Typewriter Love Letter Card -->
+                <div class="lg:col-span-7 glass-strong rounded-[2rem] p-6 sm:p-8 border border-rose/25 relative overflow-hidden">
+                    <div class="absolute -top-16 -right-16 w-48 h-48 bg-rose/15 blur-3xl pointer-events-none"></div>
+
+                    <div class="flex items-center justify-between border-b border-gold/20 pb-3 mb-4">
+                        <div>
+                            <p class="text-[10px] uppercase tracking-[0.25em] text-rose font-semibold">January 1, 2027</p>
+                            <h3 class="font-script text-3xl text-gold glow-gold">My Dearest Love,</h3>
+                        </div>
+                        <button onclick="startTypewriter(true)" class="text-[11px] px-3 py-1.5 rounded-full bg-white/5 hover:bg-white/15 border border-white/15 text-champagne transition cursor-pointer">
+                            Replay ↺
+                        </button>
+                    </div>
+
+                    <div class="min-h-[200px] sm:min-h-[270px]">
+                        <p id="typewriter-text" class="font-serif text-[17px] sm:text-[21px] leading-relaxed text-champagne/95 whitespace-pre-line"></p>
+                        <span id="typewriter-cursor" class="type-cursor"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Copyright Footer -->
+        <footer class="mt-8 text-center text-[11px] sm:text-xs text-champagne/65 tracking-wide">
+            &copy; 2027 &bull; made with love by <span class="text-gold/90 font-medium">kapil(nunu)</span> <span class="text-rose">❤️</span>
+        </footer>
+
+    </main>
+
+    <!-- =========================================================================
+         BOTTOM FLOATING NAVIGATION PILL BAR
+         ========================================================================= -->
+    <nav id="bottom-nav" class="fixed bottom-3 sm:bottom-4 left-1/2 -translate-x-1/2 z-40 glass-strong rounded-full px-1.5 sm:px-2 py-1.5 sm:py-2 flex items-center gap-0.5 sm:gap-1.5 shadow-[0_12px_40px_rgba(0,0,0,0.75)] border border-gold/30 opacity-0 pointer-events-none transition-opacity duration-700 max-w-[96vw] overflow-x-auto">
+        <button data-target="view-wrapped" class="nav-btn active-nav px-2.5 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-semibold flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap bg-gradient-to-r from-gold to-rose text-void shadow-md">
+            <span>✨</span><span>Wrapped</span>
+        </button>
+        <button data-target="view-starmap" class="nav-btn px-2.5 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-medium text-slate-300 hover:text-gold flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap">
+            <span>🌌</span><span>Star Map</span>
+        </button>
+        <button data-target="view-scratch" class="nav-btn px-2.5 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-medium text-slate-300 hover:text-gold flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap">
+            <span>🎟️</span><span>Scratch</span>
+        </button>
+        <button data-target="view-letter" class="nav-btn px-2.5 sm:px-4 py-2 rounded-full text-[10px] sm:text-xs font-medium text-slate-300 hover:text-gold flex items-center gap-1 sm:gap-1.5 transition-all cursor-pointer whitespace-nowrap">
+            <span>💌</span><span>Letter</span>
+        </button>
+        <div class="w-px h-5 bg-white/15 mx-0.5 shrink-0"></div>
+        <button onclick="lockTimeCapsule()" class="p-1.5 sm:p-2 rounded-full text-slate-300 hover:text-rose hover:bg-white/10 transition-all cursor-pointer shrink-0" title="Lock & Replay Entrance" aria-label="Lock Screen">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V6.75a4.5 4.5 0 10-9 0v3.75m-.75 11.25h10.5a2.25 2.25 0 002.25-2.25v-6.75a2.25 2.25 0 00-2.25-2.25H6.75a2.25 2.25 0 00-2.25 2.25v6.75a2.25 2.25 0 002.25 2.25z"/></svg>
+        </button>
+    </nav>
+
+    <!-- =========================================================================
+         MEMORY POPOVER MODAL (FOR STAR MAP STARS)
+         ========================================================================= -->
+    <div id="star-modal" onclick="if (event.target === this) closeStarModal()" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="glass-strong rounded-3xl w-full max-w-sm max-h-[90dvh] overflow-y-auto p-5 sm:p-6 text-center border border-gold/40 relative animate-[fadeIn_0.3s_ease]">
+            <button onclick="closeStarModal()" class="absolute top-3.5 right-3.5 z-20 w-8 h-8 rounded-full bg-void/75 hover:bg-void text-champagne flex items-center justify-center cursor-pointer border border-white/15">✕</button>
+            <div id="star-modal-photo" onclick="expandModalPhoto()" class="relative w-full h-72 sm:h-80 max-h-[48dvh] rounded-2xl mb-4 overflow-hidden flex items-center justify-center bg-void/70 border border-white/10 p-1.5 cursor-zoom-in"></div>
+            <p id="star-modal-date" class="text-[10px] uppercase tracking-[0.25em] text-rose font-semibold"></p>
+            <h3 id="star-modal-title" class="font-display text-2xl text-gold mt-1 mb-2"></h3>
+            <p id="star-modal-note" class="text-sm text-slate-200 leading-relaxed mb-5"></p>
+            <button id="star-modal-close-btn" onclick="closeStarModal()" class="px-6 py-2.5 rounded-full bg-gradient-to-r from-gold to-rose text-void text-xs font-bold cursor-pointer hover:scale-105 transition">
+                Keep Connecting ✨
+            </button>
+        </div>
+    </div>
+
+    <!-- FULL-SCREEN PHOTO LIGHTBOX (FOR PHOTO WALL & EXPANDABLE PHOTOS) -->
+    <div id="photo-lightbox" onclick="if (event.target === this) closeLightbox()" class="fixed inset-0 z-[70] hidden flex-col items-center justify-center bg-black/92 backdrop-blur-xl p-3 sm:p-6 select-none">
+        <button type="button" onclick="closeLightbox()" aria-label="Close full photo" class="absolute top-4 right-4 z-30 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-champagne border border-white/20 flex items-center justify-center text-lg cursor-pointer">✕</button>
+        <div id="lightbox-counter" class="absolute top-5 left-5 z-30 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-[11px] tracking-widest uppercase text-champagne/90"></div>
+
+        <button type="button" id="lightbox-prev" onclick="event.stopPropagation(); stepLightbox(-1)" aria-label="Previous photo" class="absolute left-2 sm:left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-champagne border border-white/20 flex items-center justify-center text-xl cursor-pointer">‹</button>
+        <button type="button" id="lightbox-next" onclick="event.stopPropagation(); stepLightbox(1)" aria-label="Next photo" class="absolute right-2 sm:right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-champagne border border-white/20 flex items-center justify-center text-xl cursor-pointer">›</button>
+
+        <div id="lightbox-stage" onclick="event.stopPropagation()" class="relative w-full h-full max-w-3xl max-h-[78dvh] flex items-center justify-center">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-full w-auto h-auto object-contain rounded-2xl shadow-2xl">
+        </div>
+
+        <div onclick="event.stopPropagation()" class="relative z-20 mt-3 text-center max-w-md px-3">
+            <h4 id="lightbox-title" class="font-display text-xl text-gold"></h4>
+            <p id="lightbox-note" class="text-xs sm:text-sm text-champagne/85 mt-1"></p>
+        </div>
+    </div>
+
+    <!-- Lock Toast Message for Sequential Navigation -->
+    <!-- Removed -->
+
+    <script>
+        /* =========================================================================
+           1. PASSCODE LOCK SCREEN LOGIC (PASSCODE: 0111)
+           ========================================================================= */
+        const CORRECT_PIN = '0111';
+        let enteredPin = '';
+
+        const lockScreen = document.getElementById('lock-screen');
+        const lockCard = document.getElementById('lock-card');
+        const mainApp = document.getElementById('main-app');
+        const bottomNav = document.getElementById('bottom-nav');
+        const pinDots = document.querySelectorAll('.pin-dot');
+        const pinFeedback = document.getElementById('pin-feedback');
+
+        function updatePinDots() {
+            pinDots.forEach((dot, idx) => {
+                if (idx < enteredPin.length) {
+                    dot.classList.add('bg-gold', 'scale-110', 'shadow-[0_0_12px_rgba(244,201,119,0.9)]');
+                    dot.classList.remove('bg-transparent');
+                } else {
+                    dot.classList.remove('bg-gold', 'scale-110', 'shadow-[0_0_12px_rgba(244,201,119,0.9)]');
+                    dot.classList.add('bg-transparent');
+                }
+            });
+        }
+
+        function checkPin() {
+            if (enteredPin === CORRECT_PIN) {
+                pinFeedback.textContent = 'Unlocked! Happy New Year 2027 ❤️';
+                pinFeedback.classList.remove('text-rose/95');
+                pinFeedback.classList.add('text-gold');
+
+                // Auto-play song right after entering the correct passcode
+                if (!isPlaying) {
+                    toggleAudio();
+                }
+
+                // Reveal main app smoothly
+                setTimeout(() => {
+                    lockScreen.style.opacity = '0';
+                    lockScreen.style.pointerEvents = 'none';
+                    mainApp.classList.remove('opacity-0', 'pointer-events-none');
+                    bottomNav.classList.remove('opacity-0', 'pointer-events-none');
+                    launchFireworks(5);
+                }, 400);
+            } else {
+                pinFeedback.textContent = 'Oops! Try our special date (0111) ✨';
+                lockCard.classList.add('animate-shake');
+                setTimeout(() => {
+                    lockCard.classList.remove('animate-shake');
+                    enteredPin = '';
+                    updatePinDots();
+                }, 450);
+            }
+        }
+
+        function lockTimeCapsule() {
+            enteredPin = '';
+            updatePinDots();
+            pinFeedback.textContent = 'Hint: Our special date ✨';
+            pinFeedback.classList.add('text-rose/95');
+            pinFeedback.classList.remove('text-gold');
+            lockScreen.style.opacity = '1';
+            lockScreen.style.pointerEvents = 'auto';
+            mainApp.classList.add('opacity-0', 'pointer-events-none');
+            bottomNav.classList.add('opacity-0', 'pointer-events-none');
+        }
+
+        document.querySelectorAll('.pin-key').forEach(btn => {
+            btn.addEventListener('click', () => {
+                const key = btn.dataset.key;
+                const action = btn.dataset.action;
+
+                if (action === 'clear') {
+                    enteredPin = '';
+                    updatePinDots();
+                    return;
+                }
+                if (action === 'back') {
+                    enteredPin = enteredPin.slice(0, -1);
+                    updatePinDots();
+                    return;
+                }
+                if (key !== undefined && enteredPin.length < 4) {
+                    enteredPin += key;
+                    updatePinDots();
+                    if (enteredPin.length === 4) {
+                        setTimeout(checkPin, 150);
+                    }
+                }
+            });
+        });
+
+        /* =========================================================================
+           2. NAVIGATION BETWEEN THE 4 EXPERIENCES
+           ========================================================================= */
+        const navBtns = document.querySelectorAll('.nav-btn');
+        const appViews = document.querySelectorAll('.app-view');
+
+        function goToView(targetId) {
+            const btn = document.querySelector(`.nav-btn[data-target="${targetId}"]`);
+            if (!btn) return;
+
+            // Update nav button styling
+            navBtns.forEach(b => {
+                b.classList.remove('bg-gradient-to-r', 'from-gold', 'to-rose', 'text-void', 'shadow-md', 'font-semibold');
+                b.classList.add('text-slate-300', 'font-medium');
+            });
+            btn.classList.add('bg-gradient-to-r', 'from-gold', 'to-rose', 'text-void', 'shadow-md', 'font-semibold');
+            btn.classList.remove('text-slate-300', 'font-medium');
+
+            // Switch active view with smooth entrance animation
+            appViews.forEach(v => v.classList.remove('active'));
+            const targetView = document.getElementById(targetId);
+            void targetView.offsetWidth;
+            targetView.classList.add('active');
+
+            // Scroll smoothly to top on mobile when moving to the next section
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Trigger view-specific initializers
+            if (targetId === 'view-scratch' && !scratchInitialized) {
+                setTimeout(initScratchCard, 80);
+            } else if (targetId === 'view-letter' && !hasTypedOnce) {
+                startTypewriter(false);
+            }
+        }
+
+        navBtns.forEach(btn => {
+            btn.addEventListener('click', () => goToView(btn.dataset.target));
+        });
+
+        /* =========================================================================
+           3. EXPERIENCE 1: "OUR 2026 WRAPPED" STORY SLIDES
+           ========================================================================= */
+        const STORY_SLIDES = [
+            {
+                bg: 'from-[#1f1645] via-[#0c122e] to-[#36142c]',
+                html: `
+                    <div class="text-center space-y-5">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/15 border border-gold/40 text-gold text-[11px] uppercase tracking-[0.2em]">2026 Edition</span>
+                        <h2 class="font-display text-4xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-champagne via-gold to-rose glow-gold leading-tight">
+                            Welcome to<br>Our 2026 Wrapped
+                        </h2>
+                        <p class="text-sm text-slate-200/90 leading-relaxed max-w-xs mx-auto">
+                            Before we step into 2027, let’s rewind the sweetest moments, laughs, and memories we shared this year.
+                        </p>
+                        <div class="text-4xl pt-2 animate-bounce">✨❤️</div>
+                    </div>
+                `
+            },
+            {
+                bg: 'from-[#10253a] via-[#0c122b] to-[#2e1635]',
+                html: `
+                    <div class="space-y-4 text-center">
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-rose font-semibold">The Numbers</span>
+                        <h2 class="font-display text-3xl font-bold text-gold glow-gold">365 Days of Loving You</h2>
+                        <div class="grid grid-cols-2 gap-3 pt-2">
+                            <div class="bg-white/10 border border-gold/25 rounded-2xl p-4">
+                                <div class="font-display text-3xl font-bold text-champagne">8,760</div>
+                                <div class="text-[10px] uppercase tracking-wider text-gold/90 mt-1">Hours Missing You</div>
+                            </div>
+                            <div class="bg-white/10 border border-rose/25 rounded-2xl p-4">
+                                <div class="font-display text-3xl font-bold text-rose">1,000+</div>
+                                <div class="text-[10px] uppercase tracking-wider text-champagne/90 mt-1">Smiles Caused</div>
+                            </div>
+                            <div class="bg-white/10 border border-white/15 rounded-2xl p-4 col-span-2">
+                                <div class="font-display text-3xl font-bold text-gold">∞</div>
+                                <div class="text-[10px] uppercase tracking-wider text-slate-200 mt-1">Late-Night Talks & Inside Jokes</div>
+                            </div>
+                        </div>
+                    </div>
+                `
+            },
+            {
+                bg: 'from-[#35172d] via-[#12132e] to-[#2b2011]',
+                image: 'WhatsApp Image 2026-12-25 at 8.58.37 PM.jpeg',
+                html: `
+                    <div class="text-center space-y-4">
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Highlight of the Year</span>
+                        <h2 class="font-display text-3xl font-bold text-champagne">Our Core Memory</h2>
+                        <div onclick="openSingleLightbox('WhatsApp Image 2026-12-25 at 8.58.37 PM.jpeg', 'Our Core Memory', 'Peace, blessings, and your smile right next to mine — my favorite place to be.')" class="w-full aspect-[16/9] rounded-2xl overflow-hidden border border-gold/30 shadow-xl bg-gradient-to-br from-rose-900 via-purple-900 to-indigo-950 flex flex-col items-center justify-center relative cursor-zoom-in">
+                            <img src="WhatsApp Image 2026-12-25 at 8.58.37 PM.jpeg" alt="Our Core Memory" class="w-full h-full object-cover object-center" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                            <span class="absolute bottom-2 right-2 px-2 py-0.5 rounded-full bg-void/70 border border-white/15 text-[10px] text-champagne/90">Tap to view</span>
+                            <div class="hidden flex-col items-center justify-center absolute inset-0 bg-gradient-to-br from-rose-900 via-purple-900 to-indigo-950">
+                                <span class="text-5xl mb-2">🌅</span>
+                                <span class="text-[11px] uppercase tracking-[0.2em] text-champagne/85">Place photo in same folder</span>
+                            </div>
+                        </div>
+                        <p class="font-serif italic text-lg text-champagne/90 leading-snug">
+                            "Peace, blessings, and your smile right next to mine — my favorite place to be."
+                        </p>
+                    </div>
+                `
+            },
+            {
+                bg: 'from-[#2e1431] via-[#13193b] to-[#36260d]',
+                html: `
+                    <div class="text-center space-y-5">
+                        <span class="text-[11px] uppercase tracking-[0.25em] text-gold font-semibold">Next Chapter</span>
+                        <h2 class="font-display text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-champagne via-gold to-rose glow-gold leading-tight">
+                            Ready for 2027<br>With Me?
+                        </h2>
+                        <p class="text-sm text-slate-200 leading-relaxed max-w-xs mx-auto">
+                            2026 was magic because of you. Now go connect our <span class="text-gold font-semibold">Star Map</span>, scratch your secret coupon, and read my letter!
+                        </p>
+                        <button onclick="goToView('view-starmap')" class="px-6 py-3 rounded-full bg-gradient-to-r from-gold to-rose text-void text-xs font-bold shadow-xl hover:scale-105 transition cursor-pointer">
+                            Open Heart Star Map →
+                        </button>
+                    </div>
+                `
+            }
+        ];
+
+        let currentStory = 0;
+
+        function renderStory() {
+            const slide = STORY_SLIDES[currentStory];
+            document.getElementById('story-bg').className = `absolute inset-0 transition-all duration-700 bg-gradient-to-br ${slide.bg}`;
+            document.getElementById('story-content').innerHTML = slide.html;
+            document.getElementById('story-counter').textContent = `${currentStory + 1} / ${STORY_SLIDES.length}`;
+
+            const barsContainer = document.getElementById('story-progress-bars');
+            barsContainer.innerHTML = STORY_SLIDES.map((_, idx) => {
+                const fillWidth = idx <= currentStory ? '100%' : '0%';
+                return `<div class="h-1 bg-white/20 rounded-full overflow-hidden"><div class="progress-segment-fill" style="width:${fillWidth}"></div></div>`;
+            }).join('');
+
+            const nextBtn = document.getElementById('story-next-btn');
+            nextBtn.textContent = currentStory === STORY_SLIDES.length - 1 ? 'Star Map →' : 'Next Story →';
+            syncWrappedSongUI();
+        }
+
+        function nextStory() {
+            if (currentStory < STORY_SLIDES.length - 1) {
+                currentStory++;
+                renderStory();
+            } else {
+                goToView('view-starmap');
+            }
+        }
+
+        function prevStory() {
+            if (currentStory > 0) {
+                currentStory--;
+                renderStory();
+            }
+        }
+
+        /* =========================================================================
+           4. EXPERIENCE 2: INTERACTIVE HEART STAR CONSTELLATION MAP
+           ========================================================================= */
+        const HEART_STARS = [
+            { x: 300, y: 128, date: 'Star 1', title: 'The First Smile', icon: '✨', note: 'The moment the year began and I realized how lucky I am to have you.', image: 'WhatsApp Image 2026-12-25 at 8.58.35 PM.jpeg', objectPos: 'object-center' },
+            { x: 225, y: 74, date: 'Star 2', title: 'Valentine Magic', icon: '🌹', note: 'Every word you spoke felt like poetry under the warm evening lights.', image: 'WhatsApp Image 2026-12-25 at 8.59.18 PM (2).jpeg', objectPos: 'object-center' },
+            { x: 145, y: 118, date: 'Star 3', title: 'Coffee & Laughter', icon: '☕', note: 'Hours felt like minutes whenever we sat together just talking.', image: 'WhatsApp Image 2026-12-25 at 8.58.34 PM (1).jpeg', objectPos: 'object-top' },
+            { x: 158, y: 215, date: 'Star 4', title: 'Rainy Day Calls', icon: '🌧️', note: 'Monsoon skies outside, and the warmest comfort in your voice.', image: 'WhatsApp Image 2026-12-25 at 8.58.31 PM (2).jpeg', objectPos: 'object-top' },
+            { x: 300, y: 345, date: 'Star 5', title: 'Our Milestone', icon: '💫', note: 'Looking at you and knowing I’d choose you in every lifetime.', image: 'WhatsApp Image 2026-12-25 at 8.58.36 PM.jpeg', objectPos: 'object-center' },
+            { x: 442, y: 215, date: 'Star 6', title: 'Festive Sparkles', icon: '🪔', note: 'Dressed up together, shining brighter than every lamp around us.', image: 'WhatsApp Image 2026-12-25 at 8.58.34 PM (2).jpeg', objectPos: 'object-center' },
+            { x: 455, y: 118, date: 'Star 7', title: 'Late-Night Drives', icon: '🌙', note: 'No destination needed—just music, cold breeze, and your hand in mine.', image: 'WhatsApp Image 2026-12-25 at 8.58.32 PM (2).jpeg', objectPos: 'object-top' },
+            { x: 375, y: 74, date: 'Star 8', title: 'Forever & 2027', icon: '❤️', note: 'You completed my heart this year. Happy New Year 2027, my love!', image: 'WhatsApp Image 2026-12-25 at 8.58.33 PM.jpeg', objectPos: 'object-center' }
+        ];
+
+        const PHOTO_WALL = [
+            { image: 'WhatsApp Image 2026-12-25 at 8.58.32 PM (1).jpeg', title: 'Cute Moments', note: 'One of my favorite selfies of us together.', objectPos: 'object-top' },
+            { image: 'WhatsApp Image 2026-12-25 at 8.58.31 PM.jpeg', title: 'Just Us', note: 'Always goofy, always happy with you.', objectPos: 'object-center' },
+            { image: 'WhatsApp Image 2026-12-25 at 8.58.30 PM.jpeg', title: 'Close Together', note: 'Right beside you is my safest place.', objectPos: 'object-center' },
+            { image: 'WhatsApp Image 2026-12-25 at 8.58.32 PM.jpeg', title: 'Video Call Smiles', note: 'Even miles apart, you make my whole day.', objectPos: 'object-top' },
+            { image: 'WhatsApp Image 2026-12-25 at 8.59.18 PM (3).jpeg', title: 'Always On Call', note: 'My favorite notification every single day.', objectPos: 'object-top' },
+            { image: 'WhatsApp Image 2026-12-25 at 8.58.33 PM (1).jpeg', title: 'That Glow', note: 'How do you look this pretty effortlessly?', objectPos: 'object-top' },
+            { image: 'WhatsApp Image 2026-12-25 at 8.58.34 PM.jpeg', title: 'Silly Faces', note: 'The cutest expressions in the whole world.', objectPos: 'object-center' },
+            { image: 'WhatsApp Image 2026-12-25 at 9.04.31 PM (1).jpeg', title: 'Outdoor Walks', note: 'Fresh air, trails, and your cute scrunch face.', objectPos: 'object-center' },
+            { image: 'WhatsApp Image 2026-12-25 at 8.58.31 PM (1).jpeg', title: 'Retro Edit', note: 'Every version of us is worth keeping forever.', objectPos: 'object-right' }
+        ];
+
+        let activeModalPhoto = null;
+        let lightboxItems = [];
+        let lightboxIdx = 0;
+        let lightboxTouchStartX = 0;
+
+        function renderModalPhoto(image, title) {
+            return `
+                <img src="${image}" alt="" aria-hidden="true" class="absolute inset-0 w-full h-full object-cover scale-110 blur-xl opacity-55">
+                <img src="${image}" alt="${title}" class="relative z-10 max-w-full max-h-full w-auto h-auto object-contain rounded-lg shadow-lg">
+                <span class="absolute bottom-2.5 right-2.5 z-20 px-2.5 py-0.5 rounded-full bg-void/75 border border-white/15 text-[10px] text-champagne/90 pointer-events-none">Tap to expand</span>
+            `;
+        }
+
+        function openLightbox(items, startIdx = 0) {
+            lightboxItems = items;
+            lightboxIdx = startIdx;
+            updateLightbox();
+            const lb = document.getElementById('photo-lightbox');
+            lb.classList.remove('hidden');
+            lb.classList.add('flex');
+        }
+
+        function openSingleLightbox(image, title, note) {
+            openLightbox([{ image, title, note }], 0);
+        }
+
+        function expandModalPhoto() {
+            if (!activeModalPhoto) return;
+            openLightbox([activeModalPhoto], 0);
+        }
+
+        function updateLightbox() {
+            const item = lightboxItems[lightboxIdx];
+            if (!item) return;
+            const img = document.getElementById('lightbox-img');
+            img.src = item.image;
+            img.alt = item.title || '';
+            document.getElementById('lightbox-title').textContent = item.title || '';
+            document.getElementById('lightbox-note').textContent = item.note || '';
+
+            const multi = lightboxItems.length > 1;
+            const counter = document.getElementById('lightbox-counter');
+            counter.textContent = multi ? `${lightboxIdx + 1} / ${lightboxItems.length}` : 'Photo';
+            counter.style.display = multi ? 'block' : 'none';
+            document.getElementById('lightbox-prev').style.display = multi ? 'flex' : 'none';
+            document.getElementById('lightbox-next').style.display = multi ? 'flex' : 'none';
+        }
+
+        function stepLightbox(dir) {
+            if (lightboxItems.length <= 1) return;
+            lightboxIdx = (lightboxIdx + dir + lightboxItems.length) % lightboxItems.length;
+            updateLightbox();
+        }
+
+        function closeLightbox() {
+            const lb = document.getElementById('photo-lightbox');
+            lb.classList.add('hidden');
+            lb.classList.remove('flex');
+        }
+
+        const lbEl = document.getElementById('photo-lightbox');
+        lbEl.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches[0]) lightboxTouchStartX = e.touches[0].clientX;
+        }, { passive: true });
+        lbEl.addEventListener('touchend', (e) => {
+            if (!e.changedTouches || !e.changedTouches[0]) return;
+            const dx = e.changedTouches[0].clientX - lightboxTouchStartX;
+            if (Math.abs(dx) > 50) stepLightbox(dx < 0 ? 1 : -1);
+        }, { passive: true });
+
+        let momentObserver = null;
+
+        function setupMomentScrollReveal() {
+            const items = document.querySelectorAll('#photo-wall-grid .moment-reveal');
+            if (!items.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                items.forEach(el => el.classList.add('is-visible'));
+                return;
+            }
+
+            if (momentObserver) momentObserver.disconnect();
+            momentObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const el = entry.target;
+                        el.classList.add('is-visible');
+                        el.addEventListener('transitionend', () => {
+                            el.style.transitionDelay = '0ms';
+                        }, { once: true });
+                        observer.unobserve(el);
+                    }
+                });
+            }, {
+                threshold: 0.12,
+                rootMargin: '0px 0px -30px 0px'
+            });
+
+            items.forEach(el => {
+                if (!el.classList.contains('is-visible')) {
+                    momentObserver.observe(el);
+                }
+            });
+        }
+
+        function renderPhotoWall() {
+            const grid = document.getElementById('photo-wall-grid');
+            if (!grid) return;
+            grid.innerHTML = PHOTO_WALL.map((p, i) => `
+                <button type="button" onclick="openGalleryPhoto(${i})" style="transition-delay: ${(i % 3) * 90}ms" class="moment-reveal group relative block w-full mb-2.5 sm:mb-3 break-inside-avoid rounded-xl overflow-hidden border border-gold/25 bg-void/60 cursor-pointer focus:outline-none">
+                    <img src="${p.image}" alt="${p.title}" loading="lazy" class="w-full h-auto block group-hover:scale-[1.03] transition-transform duration-300">
+                    <div class="absolute inset-0 bg-gradient-to-t from-void/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                </button>
+            `).join('');
+            setupMomentScrollReveal();
+        }
+
+        function openGalleryPhoto(idx) {
+            openLightbox(PHOTO_WALL, idx);
+        }
+
+        let unlockedStars = new Set();
+
+        function renderConstellation() {
+            const guide = document.getElementById('heart-guide');
+            const linesGroup = document.getElementById('constellation-lines');
+            const starsGroup = document.getElementById('constellation-stars');
+
+            // Faint guide heart path
+            const pathD = HEART_STARS.map((s, i) => `${i === 0 ? 'M' : 'L'} ${s.x} ${s.y}`).join(' ') + ' Z';
+            guide.setAttribute('d', pathD);
+
+            // Render connecting lines between unlocked stars
+            let linesHTML = '';
+            const sortedUnlocked = Array.from(unlockedStars).sort((a, b) => a - b);
+            for (let i = 0; i < sortedUnlocked.length; i++) {
+                const currIdx = sortedUnlocked[i];
+                const nextIdx = (currIdx + 1) % HEART_STARS.length;
+                if (unlockedStars.has(nextIdx)) {
+                    const s1 = HEART_STARS[currIdx];
+                    const s2 = HEART_STARS[nextIdx];
+                    linesHTML += `<line x1="${s1.x}" y1="${s1.y}" x2="${s2.x}" y2="${s2.y}" stroke="#f4c977" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>`;
+                }
+            }
+            linesGroup.innerHTML = linesHTML;
+
+            // Render star nodes
+            starsGroup.innerHTML = HEART_STARS.map((s, i) => {
+                const isUnlocked = unlockedStars.has(i);
+                const isNextHint = !isUnlocked && i === unlockedStars.size;
+                const fill = isUnlocked ? '#f4c977' : '#ffffff';
+                const haloColor = isUnlocked ? 'rgba(244,201,119,0.38)' : 'rgba(244,151,182,0.22)';
+                return `
+                    <g class="star-node ${isNextHint ? 'next-hint' : ''}" onclick="clickStar(${i})">
+                        <circle class="halo" cx="${s.x}" cy="${s.y}" r="${isUnlocked ? 19 : 16}" fill="${haloColor}"/>
+                        <circle cx="${s.x}" cy="${s.y}" r="${isUnlocked ? 7.5 : 5.5}" fill="${fill}" filter="url(#goldGlow)"/>
+                        <text x="${s.x}" y="${s.y - 16}" text-anchor="middle" fill="${isUnlocked ? '#fbe6b5' : 'rgba(255,255,255,0.5)'}" font-size="10" font-family="Plus Jakarta Sans">${i + 1}</text>
+                    </g>
+                `;
+            }).join('');
+
+            document.getElementById('stars-count').textContent = unlockedStars.size;
+            const badge = document.getElementById('heart-complete-badge');
+            if (unlockedStars.size === HEART_STARS.length) {
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+        }
+
+        function clickStar(idx) {
+            const wasComplete = unlockedStars.size === HEART_STARS.length;
+            unlockedStars.add(idx);
+            renderConstellation();
+
+            // Open popover card
+            const s = HEART_STARS[idx];
+            const photoEl = document.getElementById('star-modal-photo');
+            if (s.image) {
+                activeModalPhoto = { image: s.image, title: s.title, note: s.note };
+                photoEl.innerHTML = renderModalPhoto(s.image, s.title);
+            } else {
+                activeModalPhoto = null;
+                photoEl.innerHTML = `<div class="flex flex-col items-center justify-center"><span class="text-5xl mb-1">${s.icon}</span><span class="text-[10px] uppercase tracking-widest text-champagne/75">Memory Slot #${idx + 1}</span></div>`;
+            }
+            document.getElementById('star-modal-date').textContent = s.date;
+            document.getElementById('star-modal-title').textContent = s.title;
+            document.getElementById('star-modal-note').textContent = s.note;
+            document.getElementById('star-modal-close-btn').textContent = 'Keep Connecting ✨';
+            const modal = document.getElementById('star-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+
+            if (!wasComplete && unlockedStars.size === HEART_STARS.length) {
+                launchFireworks(5);
+            }
+        }
+
+        function closeStarModal() {
+            const modal = document.getElementById('star-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function resetConstellation() {
+            unlockedStars.clear();
+            renderConstellation();
+        }
+
+        /* =========================================================================
+           5. EXPERIENCE 3: HTML5 CANVAS SCRATCH-OFF CARD
+           ========================================================================= */
+        let isScratching = false;
+        let scratchRevealed = false;
+        let scratchInitialized = false;
+        const scratchCanvas = document.getElementById('scratch-canvas');
+        const scratchCtx = scratchCanvas.getContext('2d', { willReadFrequently: true });
+
+        function initScratchCard() {
+            scratchInitialized = true;
+            scratchRevealed = false;
+            document.getElementById('scratch-percent').textContent = '0% scratched';
+            scratchCanvas.style.opacity = '1';
+            scratchCanvas.style.transition = 'opacity 0.6s ease';
+
+            const rect = scratchCanvas.parentElement.getBoundingClientRect();
+            scratchCanvas.width = rect.width || 400;
+            scratchCanvas.height = rect.height || 250;
+
+            // Reset composite mode and paint luxurious gold/silver foil gradient
+            scratchCtx.globalCompositeOperation = 'source-over';
+            const grad = scratchCtx.createLinearGradient(0, 0, scratchCanvas.width, scratchCanvas.height);
+            grad.addColorStop(0, '#c8a96e');
+            grad.addColorStop(0.35, '#f6dfa4');
+            grad.addColorStop(0.65, '#d4af6a');
+            grad.addColorStop(1, '#f4c977');
+            scratchCtx.fillStyle = grad;
+            scratchCtx.fillRect(0, 0, scratchCanvas.width, scratchCanvas.height);
+
+            // Subtle shimmer text on foil
+            scratchCtx.fillStyle = 'rgba(20, 15, 35, 0.7)';
+            scratchCtx.font = 'bold 18px "Playfair Display", serif';
+            scratchCtx.textAlign = 'center';
+            scratchCtx.fillText('✨ Scratch Here, My Love ✨', scratchCanvas.width / 2, scratchCanvas.height / 2 - 6);
+            scratchCtx.font = '500 11px "Plus Jakarta Sans", sans-serif';
+            scratchCtx.fillText('Drag with mouse or finger to reveal', scratchCanvas.width / 2, scratchCanvas.height / 2 + 18);
+        }
+
+        function getScratchPos(e) {
+            const rect = scratchCanvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: (clientX - rect.left) * (scratchCanvas.width / rect.width),
+                y: (clientY - rect.top) * (scratchCanvas.height / rect.height)
+            };
+        }
+
+        function scratchAt(e) {
+            if (!isScratching || scratchRevealed) return;
+            e.preventDefault();
+            const { x, y } = getScratchPos(e);
+            scratchCtx.globalCompositeOperation = 'destination-out';
+            scratchCtx.beginPath();
+            scratchCtx.arc(x, y, 26, 0, Math.PI * 2);
+            scratchCtx.fill();
+            checkScratchPercent();
+        }
+
+        function checkScratchPercent() {
+            const imgData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+            let cleared = 0;
+            const total = imgData.length / 4;
+            for (let i = 3; i < imgData.length; i += 16) {
+                if (imgData[i] < 128) cleared++;
+            }
+            const pct = Math.min(100, Math.round((cleared / (total / 4)) * 100));
+            document.getElementById('scratch-percent').textContent = `${pct}% scratched`;
+
+            if (pct >= 50 && !scratchRevealed) {
+                revealAllScratch();
+            }
+        }
+
+        function revealAllScratch() {
+            if (scratchRevealed) return;
+            scratchRevealed = true;
+            scratchCanvas.style.opacity = '0';
+            document.getElementById('scratch-percent').textContent = '100% revealed ✨';
+            launchFireworks(4);
+        }
+
+        scratchCanvas.addEventListener('mousedown', (e) => { isScratching = true; scratchAt(e); });
+        window.addEventListener('mouseup', () => isScratching = false);
+        scratchCanvas.addEventListener('mousemove', scratchAt);
+        scratchCanvas.addEventListener('touchstart', (e) => { isScratching = true; scratchAt(e); }, { passive: false });
+        window.addEventListener('touchend', () => isScratching = false);
+        scratchCanvas.addEventListener('touchmove', scratchAt, { passive: false });
+
+        /* =========================================================================
+           6. EXPERIENCE 4: VINYL AMBIENT SYNTH (WEB AUDIO API) & TYPEWRITER LETTER
+           ========================================================================= */
+        let audioCtx = null;
+        let synthInterval = null;
+        let isPlaying = false;
+
+        // Dreamy romantic chord progression (C - Am - F - G frequencies)
+        const CHORDS = [
+            [261.63, 329.63, 392.00, 493.88],
+            [220.00, 261.63, 329.63, 392.00],
+            [174.61, 220.00, 261.63, 329.63],
+            [196.00, 246.94, 293.66, 392.00]
+        ];
+        let chordIdx = 0;
+
+        function playAmbientChord() {
+            if (!audioCtx) return;
+            const now = audioCtx.currentTime;
+            const notes = CHORDS[chordIdx % CHORDS.length];
+            chordIdx++;
+
+            notes.forEach((freq, i) => {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, now + i * 0.12);
+
+                gain.gain.setValueAtTime(0.0001, now + i * 0.12);
+                gain.gain.exponentialRampToValueAtTime(0.045, now + i * 0.12 + 0.6);
+                gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.12 + 3.2);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start(now + i * 0.12);
+                osc.stop(now + i * 0.12 + 3.4);
+            });
+        }
+
+        function syncWrappedSongUI() {
+            // Kept for compatibility with renderStory()
+        }
+
+        function toggleAudio() {
+            const vinyl = document.getElementById('vinyl-disc');
+            const eq = document.getElementById('eq-container');
+            const icon = document.getElementById('play-icon');
+            const text = document.getElementById('play-text');
+            const bgAudio = document.getElementById('bg-audio');
+
+            isPlaying = !isPlaying;
+
+            if (isPlaying) {
+                vinyl.classList.add('playing');
+                eq.classList.add('playing');
+                icon.textContent = '⏸';
+                text.textContent = 'Pause Melody';
+
+                if (bgAudio && bgAudio.getAttribute('src')) {
+                    bgAudio.play().catch(() => {
+                        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                        if (audioCtx.state === 'suspended') audioCtx.resume();
+                        playAmbientChord();
+                        synthInterval = setInterval(playAmbientChord, 3200);
+                    });
+                } else {
+                    if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                    if (audioCtx.state === 'suspended') audioCtx.resume();
+                    playAmbientChord();
+                    synthInterval = setInterval(playAmbientChord, 3200);
+                }
+            } else {
+                vinyl.classList.remove('playing');
+                eq.classList.remove('playing');
+                icon.textContent = '▶';
+                text.textContent = 'Play Romantic Melody';
+                if (bgAudio) bgAudio.pause();
+                clearInterval(synthInterval);
+            }
+        }
+
+        // Typewriter Love Letter
+        const LETTER_BODY = `Happy New Year 2027, my love! ❤️
+
+Looking back at 2026, meri zindagi ka sabse khoobsurat hissa sirf aur sirf tum rahi ho. Thank you for every smile, every late-night call, and for holding my hand through everything.
+
+As the clock strikes midnight and a brand new year begins, I just want to promise you one thing: I will keep loving you a little deeper every single day, protect your peace, celebrate your dreams, and choose you over and over again.
+
+Here's to endless adventures, quiet starry nights, and another unforgettable year of us.
+
+Forever yours,
+Your Love ✨`;
+
+        let typeTimer = null;
+        let hasTypedOnce = false;
+        let letterAutoScroll = true;
+        let lastScrollY = window.scrollY;
+        let autoScrollingUntil = 0;
+
+        window.addEventListener('scroll', () => {
+            const currentY = window.scrollY;
+            // If user manually scrolled upward while letter is typing, pause auto-scroll
+            if (typeTimer && currentY < lastScrollY - 12 && Date.now() > autoScrollingUntil) {
+                letterAutoScroll = false;
+            }
+            lastScrollY = currentY;
+        }, { passive: true });
+
+        function keepCursorInView(cursor) {
+            if (!letterAutoScroll) return;
+            const letterView = document.getElementById('view-letter');
+            if (!letterView || !letterView.classList.contains('active')) return;
+            const rect = cursor.getBoundingClientRect();
+            const bottomSafe = window.innerHeight - 135; // stay above floating bottom nav
+            if (rect.bottom > bottomSafe) {
+                const delta = rect.bottom - bottomSafe + 24;
+                autoScrollingUntil = Date.now() + 350;
+                window.scrollBy({ top: delta, behavior: 'smooth' });
+            }
+        }
+
+        function startTypewriter(forceRestart = false) {
+            if (hasTypedOnce && !forceRestart) return;
+            hasTypedOnce = true;
+            letterAutoScroll = true;
+            autoScrollingUntil = Date.now() + 800; // ignore goToView's scroll-to-top
+            clearInterval(typeTimer);
+            const target = document.getElementById('typewriter-text');
+            const cursor = document.getElementById('typewriter-cursor');
+            target.textContent = '';
+            cursor.style.display = 'inline-block';
+
+            let idx = 0;
+            let lastScrollCheckHeight = 0;
+            typeTimer = setInterval(() => {
+                if (idx < LETTER_BODY.length) {
+                    target.textContent += LETTER_BODY.charAt(idx);
+                    idx++;
+                    const h = target.offsetHeight;
+                    if (h > lastScrollCheckHeight) {
+                        lastScrollCheckHeight = h;
+                        keepCursorInView(cursor);
+                    }
+                } else {
+                    clearInterval(typeTimer);
+                    typeTimer = null;
+                }
+            }, 34);
+        }
+
+        /* =========================================================================
+           7. LIVE COUNTDOWN TIMER (IST -> JAN 1, 2027 00:00:00)
+           ========================================================================= */
+        const TARGET_TIME = new Date('2027-01-01T00:00:00+05:30').getTime();
+        function updateCountdown() {
+            const diff = TARGET_TIME - Date.now();
+            if (diff <= 0) {
+                document.getElementById('cd-days').textContent = '00';
+                document.getElementById('cd-hours').textContent = '00';
+                document.getElementById('cd-mins').textContent = '00';
+                document.getElementById('cd-secs').textContent = '00';
+                document.getElementById('cd-label').textContent = '🎉 Happy New Year 2027! 🎉';
+                return;
+            }
+            document.getElementById('cd-days').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+            document.getElementById('cd-hours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+            document.getElementById('cd-mins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+            document.getElementById('cd-secs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+        }
+
+        /* =========================================================================
+           8. GALAXY BACKGROUND CANVAS & FIREWORKS FX CANVAS
+           ========================================================================= */
+        const bgCanvas = document.getElementById('bg-galaxy-canvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const fxCanvas = document.getElementById('fx-canvas');
+        const fxCtx = fxCanvas.getContext('2d');
+        let bgStars = [], fireflies = [], particles = [];
+
+        function resizeAll() {
+            bgCanvas.width = fxCanvas.width = window.innerWidth;
+            bgCanvas.height = fxCanvas.height = window.innerHeight;
+            bgStars = Array.from({ length: 140 }, () => ({
+                x: Math.random() * bgCanvas.width,
+                y: Math.random() * bgCanvas.height,
+                r: Math.random() * 1.4 + 0.3,
+                a: Math.random(),
+                s: Math.random() * 0.015 + 0.005,
+                c: Math.random() > 0.3 ? '#ffffff' : '#f4c977'
+            }));
+            fireflies = Array.from({ length: 22 }, () => ({
+                x: Math.random() * bgCanvas.width,
+                y: Math.random() * bgCanvas.height,
+                r: Math.random() * 2.4 + 1.2,
+                vx: (Math.random() - 0.5) * 0.3,
+                vy: -Math.random() * 0.35 - 0.1,
+                c: Math.random() > 0.5 ? '#f4c977' : '#f497b6'
+            }));
+        }
+
+        function animateGalaxy() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            for (const s of bgStars) {
+                s.a += s.s;
+                if (s.a > 1 || s.a < 0.15) s.s *= -1;
+                bgCtx.globalAlpha = s.a;
+                bgCtx.fillStyle = s.c;
+                bgCtx.beginPath();
+                bgCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                bgCtx.fill();
+            }
+            for (const f of fireflies) {
+                f.x += f.vx;
+                f.y += f.vy;
+                if (f.y < -10) { f.y = bgCanvas.height + 10; f.x = Math.random() * bgCanvas.width; }
+                bgCtx.globalAlpha = 0.55;
+                bgCtx.fillStyle = f.c;
+                bgCtx.shadowBlur = 12;
+                bgCtx.shadowColor = f.c;
+                bgCtx.beginPath();
+                bgCtx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+                bgCtx.fill();
+                bgCtx.shadowBlur = 0;
+            }
+            bgCtx.globalAlpha = 1;
+            requestAnimationFrame(animateGalaxy);
+        }
+
+        const FX_COLORS = ['#f4c977', '#f497b6', '#fbe6b5', '#fb7185', '#ffffff'];
+        let trailParticles = [];
+        let lastTrailTime = 0;
+
+        function spawnTrail(x, y) {
+            const now = Date.now();
+            if (now - lastTrailTime < 28) return;
+            lastTrailTime = now;
+            const isHeart = Math.random() > 0.55;
+            trailParticles.push({
+                x: x + (Math.random() - 0.5) * 10,
+                y: y + (Math.random() - 0.5) * 10,
+                vx: (Math.random() - 0.5) * 0.9,
+                vy: -Math.random() * 1.1 - 0.4,
+                a: 0.95,
+                d: isHeart ? 0.018 : 0.028,
+                size: isHeart ? Math.random() * 6 + 7 : Math.random() * 2.5 + 1.5,
+                isHeart,
+                c: isHeart ? '#f497b6' : (Math.random() > 0.4 ? '#f4c977' : '#fbe6b5')
+            });
+        }
+
+        function drawMiniHeart(ctx, x, y, size) {
+            ctx.beginPath();
+            const top = size * 0.3;
+            ctx.moveTo(x, y + top);
+            ctx.bezierCurveTo(x, y, x - size / 2, y, x - size / 2, y + top);
+            ctx.bezierCurveTo(x - size / 2, y + (size + top) / 2, x, y + (size + top) / 1.4, x, y + size);
+            ctx.bezierCurveTo(x, y + (size + top) / 1.4, x + size / 2, y + (size + top) / 2, x + size / 2, y + top);
+            ctx.bezierCurveTo(x + size / 2, y, x, y, x, y + top);
+            ctx.fill();
+        }
+
+        window.addEventListener('mousemove', (e) => spawnTrail(e.clientX, e.clientY));
+        window.addEventListener('touchmove', (e) => {
+            if (e.touches && e.touches[0]) {
+                spawnTrail(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+
+        // Tap-burst effect for phones (gives a cool sparkle + mini hearts burst on every tap)
+        function spawnTapBurst(x, y) {
+            for (let i = 0; i < 8; i++) {
+                const isHeart = i % 2 === 0;
+                const angle = (Math.PI * 2 * i) / 8 + (Math.random() - 0.5) * 0.4;
+                const speed = Math.random() * 2.2 + 1.2;
+                trailParticles.push({
+                    x,
+                    y,
+                    vx: Math.cos(angle) * speed,
+                    vy: Math.sin(angle) * speed - 0.6,
+                    a: 1,
+                    d: isHeart ? 0.022 : 0.032,
+                    size: isHeart ? Math.random() * 5 + 7 : Math.random() * 2.5 + 1.8,
+                    isHeart,
+                    c: isHeart ? '#f497b6' : (Math.random() > 0.4 ? '#f4c977' : '#fbe6b5')
+                });
+            }
+        }
+        window.addEventListener('touchstart', (e) => {
+            if (e.touches && e.touches[0]) {
+                spawnTapBurst(e.touches[0].clientX, e.touches[0].clientY);
+            }
+        }, { passive: true });
+        window.addEventListener('click', (e) => spawnTapBurst(e.clientX, e.clientY));
+
+        function launchFireworks(bursts = 4) {
+            for (let b = 0; b < bursts; b++) {
+                setTimeout(() => {
+                    const cx = fxCanvas.width * (0.2 + Math.random() * 0.6);
+                    const cy = fxCanvas.height * (0.18 + Math.random() * 0.42);
+                    for (let i = 0; i < 60; i++) {
+                        const ang = (Math.PI * 2 * i) / 60 + (Math.random() - 0.5) * 0.2;
+                        const spd = Math.random() * 5 + 2;
+                        particles.push({
+                            x: cx, y: cy,
+                            vx: Math.cos(ang) * spd,
+                            vy: Math.sin(ang) * spd,
+                            a: 1,
+                            d: Math.random() * 0.016 + 0.012,
+                            r: Math.random() * 2.5 + 1.2,
+                            c: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)]
+                        });
+                    }
+                }, b * 280);
+            }
+        }
+
+        function animateFX() {
+            fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
+            for (let i = trailParticles.length - 1; i >= 0; i--) {
+                const t = trailParticles[i];
+                t.x += t.vx; t.y += t.vy; t.a -= t.d;
+                if (t.a <= 0) { trailParticles.splice(i, 1); continue; }
+                fxCtx.globalAlpha = t.a;
+                fxCtx.fillStyle = t.c;
+                fxCtx.shadowBlur = 8;
+                fxCtx.shadowColor = t.c;
+                if (t.isHeart) {
+                    drawMiniHeart(fxCtx, t.x, t.y, t.size);
+                } else {
+                    fxCtx.beginPath();
+                    fxCtx.arc(t.x, t.y, t.size, 0, Math.PI * 2);
+                    fxCtx.fill();
+                }
+                fxCtx.shadowBlur = 0;
+            }
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx; p.y += p.vy; p.vy += 0.055; p.vx *= 0.985; p.a -= p.d;
+                if (p.a <= 0) { particles.splice(i, 1); continue; }
+                fxCtx.globalAlpha = p.a;
+                fxCtx.fillStyle = p.c;
+                fxCtx.shadowBlur = 10;
+                fxCtx.shadowColor = p.c;
+                fxCtx.beginPath();
+                fxCtx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+                fxCtx.fill();
+                fxCtx.shadowBlur = 0;
+            }
+            fxCtx.globalAlpha = 1;
+            requestAnimationFrame(animateFX);
+        }
+
+        /* Initialize Everything */
+        window.addEventListener('resize', resizeAll);
+        window.onload = function () {
+            resizeAll();
+            renderStory();
+            renderConstellation();
+            renderPhotoWall();
+            updateCountdown();
+            setInterval(updateCountdown, 1000);
+            animateGalaxy();
+            animateFX();
+        };
+    </script>
+</body>
+</html>
